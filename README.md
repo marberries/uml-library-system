@@ -15,3 +15,8 @@ Digitizing library operations eliminates manual catalog errors, automates overdu
 1. Search catalog by ISBN, title, author, or category.
 2. Track book checkouts, renewals, and return deadlines.
 3. Manage reservation queues for unavailable items.
+
+## 5. Non-Functional Requirements
+- **Reliability:** ACID transactions for loan and inventory updates.
+- **Security:** Role-Based Access Control (RBAC).
+- **Performance:** Catalog query response time under 500ms.

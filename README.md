@@ -25,3 +25,6 @@ Digitizing library operations eliminates manual catalog errors, automates overdu
 
 ### 6.1 Use Case Diagram
 Models interactions between Member, Librarian, and Admin with <<include>> and <<extend>> relationships.
+
+### 6.2 Class Diagram
+Defines static domain entities, inheritance hierarchies, and composition between Book metadata and physical BookItem copies.

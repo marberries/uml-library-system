@@ -31,3 +31,6 @@ Defines static domain entities, inheritance hierarchies, and composition between
 
 ### 6.3 Entity-Relationship Diagram (ERD)
 Maps domain classes to normalized relational tables with primary and foreign key constraints.
+
+### 6.4 Sequence Diagram
+Illustrates message lifelines across UI, LoanController, MemberService, and BookRepository during book checkout.

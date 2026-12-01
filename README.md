@@ -20,3 +20,8 @@ Digitizing library operations eliminates manual catalog errors, automates overdu
 - **Reliability:** ACID transactions for loan and inventory updates.
 - **Security:** Role-Based Access Control (RBAC).
 - **Performance:** Catalog query response time under 500ms.
+
+## 6. UML Diagrams
+
+### 6.1 Use Case Diagram
+Models interactions between Member, Librarian, and Admin with <<include>> and <<extend>> relationships.

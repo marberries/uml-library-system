@@ -28,3 +28,6 @@ Models interactions between Member, Librarian, and Admin with <<include>> and <<
 
 ### 6.2 Class Diagram
 Defines static domain entities, inheritance hierarchies, and composition between Book metadata and physical BookItem copies.
+
+### 6.3 Entity-Relationship Diagram (ERD)
+Maps domain classes to normalized relational tables with primary and foreign key constraints.

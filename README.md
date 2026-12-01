@@ -34,3 +34,6 @@ Maps domain classes to normalized relational tables with primary and foreign key
 
 ### 6.4 Sequence Diagram
 Illustrates message lifelines across UI, LoanController, MemberService, and BookRepository during book checkout.
+
+### 6.5 State Machine Diagram
+Tracks BookItem states: Available -> Reserved -> Loaned -> Overdue -> Available.

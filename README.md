@@ -1,7 +1,4 @@
 # UML System Modelling: Library Management System
 
-Project repository for Software Engineering coursework (Task 5: Library Management System).
-
-## Scope
-- **Stakeholders:** Librarian, Member, System Admin
-- **Diagrams:** Use Case Diagram, Class Diagram, Entity-Relationship Diagram (ERD)
+## 1. Overview & Research Objective
+Project repository for Software Engineering coursework (Task 5: Library Management System). The goal is to model functional and structural requirements using UML 2.5.

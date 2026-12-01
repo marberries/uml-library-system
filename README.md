@@ -10,3 +10,8 @@ Digitizing library operations eliminates manual catalog errors, automates overdu
 - **Member:** Searches catalog, borrows/returns books, places holds.
 - **Librarian:** Manages inventory, registers members, issues books.
 - **System Admin:** Configures roles, backups, and system rules.
+
+## 4. Functional Requirements
+1. Search catalog by ISBN, title, author, or category.
+2. Track book checkouts, renewals, and return deadlines.
+3. Manage reservation queues for unavailable items.

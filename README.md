@@ -37,3 +37,10 @@ Illustrates message lifelines across UI, LoanController, MemberService, and Book
 
 ### 6.5 State Machine Diagram
 Tracks BookItem states: Available -> Reserved -> Loaned -> Overdue -> Available.
+
+## 7. Repository Structure
+- docs/diagrams/ - Exported UML diagrams
+- docs/use-case-notes.md - Use case specs
+- docs/class-model.md - Class multiplicities
+- docs/erd-schema.md - Database schema notes
+- README.md - Full documentation

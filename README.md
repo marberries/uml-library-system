@@ -44,3 +44,6 @@ Tracks BookItem states: Available -> Reserved -> Loaned -> Overdue -> Available.
 - docs/class-model.md - Class multiplicities
 - docs/erd-schema.md - Database schema notes
 - README.md - Full documentation
+
+## 8. Conclusion
+The UML specification provides a verified blueprint for implementing the Library Management System.

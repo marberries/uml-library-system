@@ -1,0 +1,30 @@
+@startuml
+left to right direction
+actor "Librarian" as lib
+actor "Member" as mem
+actor "System Admin" as admin
+
+rectangle "Library Management System" {
+  usecase "Manage Books (Add/Edit/Remove)" as UC_Books
+  usecase "Manage Members (Register)" as UC_Members
+  usecase "Issue Book" as UC_Issue
+  usecase "Return Book" as UC_Return
+  usecase "Check Book Availability" as UC_Avail
+  usecase "Generate Overdue Report" as UC_Overdue
+  usecase "Maintain Users & Backups" as UC_Admin
+}
+
+lib --> UC_Books
+lib --> UC_Members
+lib --> UC_Issue
+lib --> UC_Return
+lib --> UC_Avail
+lib --> UC_Overdue
+
+mem --> UC_Avail
+mem --> UC_Issue
+mem --> UC_Return
+
+UC_Issue ..> UC_Avail : <<include>>
+admin --> UC_Admin
+@enduml

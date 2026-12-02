@@ -1,0 +1,33 @@
+name: Repository & Schema Validation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate SQLite schema and sample queries
+        run: |
+          sqlite3 test.db < db/schema.sql
+          sqlite3 test.db < db/sample_queries.sql
+          rm -f test.db
+
+      - name: Verify required report and diagram files
+        run: |
+          test -f report/00-title-and-abstract.md
+          test -f report/01-descriptive-part.md
+          test -f report/02-practical-part1-online-shopping.md
+          test -f report/03-practical-part2-library-system.md
+          test -f report/04-conclusion-and-references.md
+          test -f diagrams/online-shopping-usecase.puml
+          test -f diagrams/online-shopping-class.puml
+          test -f diagrams/lms-usecase.puml
+          test -f diagrams/lms-class-diagram.puml
+          test -f diagrams/lms-erd.puml

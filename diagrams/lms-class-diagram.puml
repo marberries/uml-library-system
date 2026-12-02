@@ -1,0 +1,40 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Book {
+  - bookId : String
+  - title : String
+  - author : String
+  - isbn : String
+  - isAvailable : Boolean
+  + addBook() : void
+  + updateDetails() : void
+  + removeBook() : void
+  + checkAvailability() : Boolean
+}
+
+class Member {
+  - memberId : String
+  - fullName : String
+  - email : String
+  - phone : String
+  - registrationDate : Date
+  + registerMember() : void
+  + searchBook() : List<Book>
+}
+
+class Transaction {
+  - transactionId : String
+  - issueDate : Date
+  - dueDate : Date
+  - returnDate : Date
+  - status : String
+  + issueBook() : void
+  + returnBook() : void
+  + isOverdue() : Boolean
+  + generateOverdueReport() : List<Transaction>
+}
+
+Member "1" -- "0..*" Transaction : initiates >
+Book "1" -- "0..*" Transaction : included in >
+@enduml

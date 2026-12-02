@@ -1,0 +1,57 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Customer {
+  + id : String
+}
+
+class Account {
+  + id : String
+  + billingAddress : String
+  + isClosed : Boolean
+}
+
+class WebUser {
+  + loginId : String
+  + password : String
+  + state : UserState
+}
+
+class ShoppingCart {
+  + created : Date
+}
+
+class Order {
+  + number : String
+  + ordered : Date
+  + status : OrderStatus
+  + total : Decimal
+}
+
+class LineItem {
+  + quantity : Integer
+  + price : Decimal
+}
+
+class Product {
+  + id : String
+  + name : String
+  + supplier : String
+}
+
+class Payment {
+  + id : String
+  + paid : Date
+  + total : Decimal
+}
+
+Customer "1" -- "1" Account
+Customer "1" -- "0..1" WebUser
+Account "1" *-- "1" ShoppingCart
+Account "1" *-- "0..*" Order
+Order "0..1" *-- "0..*" LineItem
+ShoppingCart "0..1" o-- "0..*" LineItem
+LineItem "0..*" --> "1" Product
+Account "1" -- "0..*" Payment
+Order "0..1" -- "0..*" Payment
+@enduml

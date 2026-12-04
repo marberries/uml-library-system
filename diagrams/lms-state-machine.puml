@@ -1,0 +1,11 @@
+@startuml
+[*] --> Available : addBook()
+
+Available --> Issued : issueBook() [isAvailable == true]
+Issued --> Available : returnBook() [returnDate <= dueDate]
+Issued --> Overdue : dueDatePassed() [returnDate == null]
+Overdue --> Available : returnBook()
+Available --> Removed : removeBook()
+
+Removed --> [*]
+@enduml

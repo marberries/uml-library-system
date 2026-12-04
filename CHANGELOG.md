@@ -14,3 +14,9 @@
 ## [0.1.0] - 2026-12-01
 ### Added
 - Initial repository structure and 8-10 page report outline.
+
+## [0.4.0] - 2026-12-04
+### Added
+- PlantUML behavioral diagrams (Sequence Diagram and Book State Machine Diagram).
+- SQL views (v_available_books and v_overdue_loans) for FR4 and FR5 reporting.
+- In-class presentation talking points in docs/08-presentation-notes.md.

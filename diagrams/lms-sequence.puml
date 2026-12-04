@@ -1,0 +1,31 @@
+@startuml
+actor Librarian
+participant "Library System" as Sys
+participant "Book" as Book
+participant "Transaction" as Tx
+
+== Issue Book Flow ==
+Librarian -> Sys : issueBook(memberId, bookId)
+activate Sys
+Sys -> Book : checkAvailability(bookId)
+activate Book
+Book --> Sys : isAvailable = true
+deactivate Book
+
+Sys -> Tx : createTransaction(memberId, bookId, dueDate)
+activate Tx
+Tx --> Sys : transactionId
+deactivate Tx
+
+Sys -> Book : setAvailable(false)
+Sys --> Librarian : confirmIssue(transactionId)
+deactivate Sys
+
+== Return Book Flow ==
+Librarian -> Sys : returnBook(transactionId)
+activate Sys
+Sys -> Tx : closeTransaction(returnDate)
+Sys -> Book : setAvailable(true)
+Sys --> Librarian : confirmReturn()
+deactivate Sys
+@enduml

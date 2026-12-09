@@ -1,0 +1,25 @@
+@startuml
+actor Librarian
+participant "Library System" as Sys
+participant "Book" as Book
+participant "Transaction" as Tx
+
+Librarian -> Sys : issueBook(memberId, bookId)
+activate Sys
+Sys -> Book : checkAvailability()
+activate Book
+Book --> Sys : isAvailable = true
+deactivate Book
+
+alt Book is available
+  Sys -> Tx : createTransaction(memberId, bookId, issueDate, dueDate)
+  activate Tx
+  Tx --> Sys : transactionId
+  deactivate Tx
+  Sys -> Book : setAvailable(false)
+  Sys --> Librarian : confirmLoan(transactionId)
+else Book is unavailable
+  Sys --> Librarian : rejectLoan("Copy already issued")
+end
+deactivate Sys
+@enduml

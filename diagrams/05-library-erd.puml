@@ -1,0 +1,36 @@
+@startuml
+hide circle
+skinparam linetype ortho
+
+entity "MEMBER" as member {
+  * member_id : VARCHAR(20) <<PK>>
+  --
+  * full_name : VARCHAR(120)
+  * email : VARCHAR(120) <<UNIQUE>>
+    phone : VARCHAR(30)
+  * registration_date : DATE
+}
+
+entity "BOOK" as book {
+  * book_id : VARCHAR(20) <<PK>>
+  --
+  * title : VARCHAR(200)
+  * author : VARCHAR(120)
+  * isbn : VARCHAR(20)
+  * is_available : BOOLEAN
+}
+
+entity "LOAN_TRANSACTION" as loan {
+  * transaction_id : VARCHAR(20) <<PK>>
+  --
+  * member_id : VARCHAR(20) <<FK>>
+  * book_id : VARCHAR(20) <<FK>>
+  * issue_date : DATE
+  * due_date : DATE
+    return_date : DATE
+  * status : VARCHAR(20)
+}
+
+member ||--o{ loan : "borrows"
+book ||--o{ loan : "is lent in"
+@enduml

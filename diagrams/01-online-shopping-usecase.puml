@@ -1,0 +1,43 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Web Customer" as Customer
+actor "External Identity Provider" as IDP
+actor "External Credit Payment Service" as Credit
+actor "PayPal" as PayPal
+
+rectangle "Online Shopping System" {
+  usecase "View Items" as UC_View
+  usecase "Make Purchase" as UC_Purchase
+  usecase "Client Register" as UC_Register
+  usecase "Search Items" as UC_Search
+  usecase "Browse Catalog" as UC_Browse
+  usecase "View Recommended Items" as UC_Rec
+  usecase "Add to Shopping Cart" as UC_Cart
+  usecase "Add to Wish List" as UC_Wish
+  usecase "Checkout" as UC_Checkout
+  usecase "Customer Authentication" as UC_Auth
+  usecase "Payment" as UC_Pay
+
+  UC_Search ..> UC_View : <<extend>>
+  UC_Browse ..> UC_View : <<extend>>
+  UC_Rec ..> UC_View : <<extend>>
+  UC_Cart ..> UC_View : <<extend>>
+  UC_Wish ..> UC_View : <<extend>>
+  UC_View ..> UC_Purchase : <<extend>>
+
+  UC_Purchase ..> UC_Checkout : <<include>>
+  UC_Checkout ..> UC_Auth : <<include>>
+  UC_Checkout ..> UC_Pay : <<include>>
+  UC_Rec ..> UC_Auth : <<include>>
+  UC_Wish ..> UC_Auth : <<include>>
+}
+
+Customer -- UC_View
+Customer -- UC_Purchase
+Customer -- UC_Register
+IDP -- UC_Auth
+Credit -- UC_Pay
+PayPal -- UC_Pay
+@enduml

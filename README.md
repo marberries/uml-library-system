@@ -1,4 +1,4 @@
-# UML System Modelling: Library Management System (Task 5)
+# UML System Modelling: Library Management System
 
 ## Overview
 Coursework repository containing theoretical analysis, an Online Shopping reference case study, and full UML/ERD specifications for a Library Management System.

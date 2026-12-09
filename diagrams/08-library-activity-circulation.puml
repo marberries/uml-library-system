@@ -1,0 +1,19 @@
+@startuml
+start
+:Receive book loan request;
+:Validate Member ID;
+if (Member valid?) then (yes)
+  :Check Book availability;
+  if (Book available?) then (yes)
+    :Create LOAN_TRANSACTION record;
+    :Set due_date (+14 days);
+    :Update Book is_available = FALSE;
+    :Print loan receipt;
+  else (no)
+    :Notify copy is currently issued;
+  endif
+else (no)
+  :Prompt member registration;
+endif
+stop
+@enduml

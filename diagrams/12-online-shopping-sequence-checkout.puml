@@ -1,0 +1,25 @@
+@startuml
+actor "Web Customer" as Cust
+participant "Checkout UI" as UI
+participant "Identity Provider" as Auth
+participant "Order Service" as Ord
+participant "Payment Gateway" as Pay
+
+Cust -> UI : initiateCheckout(cartId)
+activate UI
+UI -> Auth : authenticateCustomer()
+activate Auth
+Auth --> UI : authToken
+deactivate Auth
+
+UI -> Ord : createOrder(cartId, authToken)
+activate Ord
+Ord -> Pay : processPayment(orderTotal)
+activate Pay
+Pay --> Ord : paymentConfirmed
+deactivate Pay
+Ord --> UI : orderConfirmation
+deactivate Ord
+UI --> Cust : displayReceipt()
+deactivate UI
+@enduml

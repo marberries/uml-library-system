@@ -1,0 +1,12 @@
+@startuml
+[*] --> New : createOrder()
+
+New --> Hold : verifyPaymentPending()
+New --> Shipped : dispatchOrder() [paymentConfirmed]
+Hold --> Shipped : paymentCleared()
+Hold --> Closed : cancelOrder()
+Shipped --> Delivered : confirmDelivery()
+Delivered --> Closed : archiveOrder()
+
+Closed --> [*]
+@enduml

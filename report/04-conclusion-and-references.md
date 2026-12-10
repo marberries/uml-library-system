@@ -1,10 +1,9 @@
-# 4. Conclusion and References
+# Conclusion & References
 
-## 4.1 Conclusion
-Applying UML and relational modelling prior to implementation provides a consistent blueprint that aligns stakeholder expectations with database constraints. Analyzing the Online Shopping reference model demonstrated how behavioral Use Case diagrams separate user goals from external service dependencies, while structural Class diagrams capture domain ownership and multiplicity rules. Translating these principles into the Library Management System (Task 5) ensured full traceability across all five functional requirements and four non-functional constraints, preventing duplicate book identifiers and guaranteeing accurate circulation tracking.
+## Conclusion
+System modelling with UML 2.5 and Entity-Relationship Diagrams bridges business requirements and physical database implementation. Analyzing the Online Shopping domain established reusable patterns for actor boundaries, `<<include>>` / `<<extend>>` dependencies, and multiplicity constraints. Applying these principles to the Library Management System produced a cohesive blueprint spanning behavioral diagrams, structural class models, and a normalized 3NF SQL schema.
 
-## 4.2 References
-1. Object Management Group (OMG). *Unified Modeling Language (UML) Specification, Version 2.5.1*. Available at: https://www.omg.org/spec/UML/2.5.1/
-2. Fakhroutdinov, K. *UML Diagrams — Online Shopping UML Diagram Examples*. Available at: https://www.uml-diagrams.org/examples/online-shopping-example.html
-3. Fowler, M. *UML Distilled: A Brief Guide to the Standard Object Modeling Language* (3rd Edition). Addison-Wesley Professional.
-4. Visual Paradigm. *Online UML and ERD Modelling Tool Documentation*. Available at: https://www.visual-paradigm.com/
+## References
+1. Object Management Group (OMG), *OMG Unified Modeling Language (OMG UML), Version 2.5.1*, 2017.
+2. M. Fowler, *UML Distilled: A Brief Guide to the Standard Object Modeling Language*, 3rd ed. Addison-Wesley, 2004.
+3. A. Silberschatz, H. F. Korth, and S. Sudarshan, *Database System Concepts*, 7th ed. McGraw-Hill, 2019.

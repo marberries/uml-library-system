@@ -1,0 +1,21 @@
+@startuml
+skinparam componentStyle uml2
+
+package "Library Management System" {
+  [Web / Desktop UI] --> [Circulation Controller]
+  [Web / Desktop UI] --> [Catalog Controller]
+  [Web / Desktop UI] --> [Member Controller]
+
+  [Circulation Controller] --> [Loan Service]
+  [Catalog Controller] --> [Book Service]
+  [Member Controller] --> [Member Service]
+
+  [Loan Service] --> [Repository Data Access Layer]
+  [Book Service] --> [Repository Data Access Layer]
+  [Member Service] --> [Repository Data Access Layer]
+}
+
+database "Relational Database (3NF)" {
+  [Repository Data Access Layer] --> [MEMBER / BOOK / LOAN_TRANSACTION]
+}
+@enduml

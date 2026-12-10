@@ -1,0 +1,23 @@
+@startuml
+start
+:Browse or Search Catalog;
+:Select Product & Add to ShoppingCart;
+if (Proceed to Checkout?) then (yes)
+  :Authenticate WebUser;
+  if (Authenticated?) then (yes)
+    :Confirm Shipping Address & Order Details;
+    :Select Payment Method (Credit / PayPal);
+    if (Payment Approved?) then (yes)
+      :Create Order (status = New);
+      :Send Order Confirmation;
+    else (no)
+      :Display Payment Error;
+    endif
+  else (no)
+    :Prompt Client Register;
+  endif
+else (no)
+  :Save Items in Wish List;
+endif
+stop
+@enduml

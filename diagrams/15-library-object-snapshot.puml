@@ -1,0 +1,24 @@
+@startuml
+object "m001 : Member" as m1 {
+  memberId = "M001"
+  fullName = "Alice Kowalska"
+  email = "alice.kowalska@example.edu"
+}
+
+object "b001 : Book" as b1 {
+  bookId = "B001"
+  title = "UML Distilled"
+  author = "Martin Fowler"
+  isAvailable = false
+}
+
+object "t001 : Transaction" as t1 {
+  transactionId = "T001"
+  issueDate = "2026-11-20"
+  dueDate = "2026-12-20"
+  status = "ISSUED"
+}
+
+m1 -- t1 : initiates
+b1 -- t1 : recorded in
+@enduml

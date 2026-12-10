@@ -1,3 +1,15 @@
+# Abstract & System Scope
+
+## Abstract
+This report examines object-oriented and relational software modelling using UML 2.5 and Entity-Relationship Diagrams (ERD). It analyzes an e-commerce reference architecture (Online Shopping) and presents a complete structural, behavioral, and database specification for a Library Management System.
+
+## Scope Boundaries
+- **Included:** Role-based catalog administration, borrower registration, loan issuance and returns, real-time copy availability, overdue tracking, and 3NF relational DDL.
+- **Excluded:** Financial fine payment gateways, inter-library external logistics, and physical barcode hardware drivers.
+
+
+---
+
 # UML System Modelling: Online Shopping & Library Management System
 
 **Course:** Software Engineering  
@@ -57,6 +69,34 @@ Combining both diagrams ensures seamless traceability from object-oriented domai
 
 ---
 
+# 1. Introduction & Theoretical Foundations
+
+## 1.1 Role of Modelling in Software Engineering
+Software modelling provides an abstract blueprint before implementation begins, reducing architectural defects, clarifying functional boundaries, and aligning stakeholders on system behavior and data structures.
+
+## 1.2 Overview of UML 2.5
+Unified Modeling Language (UML 2.5) standardizes visual software specification across two complementary dimensions:
+- **Structural Diagrams:** Capture static architecture, classes, attributes, methods, and relationships (Class Diagram, Object Diagram, Component Diagram, Deployment Diagram).
+- **Behavioral Diagrams:** Capture dynamic interactions, user workflows, and state transitions (Use Case Diagram, Sequence Diagram, Activity Diagram, State Machine Diagram).
+
+
+---
+
+# 2. Reference Case Study: Online Shopping System
+
+## 2.1 Behavioral Analysis (Use Case Model)
+The Online Shopping platform separates unauthenticated browsing from authenticated purchasing:
+- **Primary Actor:** Web Customer interacts with `View Items`, `Make Purchase`, and `Client Register`.
+- **Secondary Actors:** External Identity Provider (`Customer Authentication`), Credit Payment Service, and PayPal (`Payment`).
+- **Dependencies:** `Search Items`, `Browse Catalog`, `Add to Shopping Cart`, and `Add to Wish List` extend `View Items` (`<<extend>>`). `Make Purchase` unconditionally includes `Checkout`, which in turn includes `Customer Authentication` and `Payment` (`<<include>>`).
+
+## 2.2 Structural Analysis (Domain Class Model)
+- **Lifecycle Composition:** `Account` owns `ShoppingCart` (`1` to `1`) and `Order` (`1` to `0..*`) via strong composition.
+- **Order Composition:** `Order` aggregates `LineItem` (`1` to `0..*`), where each `LineItem` references a catalog `Product` (`0..*` to `1`) and records historical unit price and quantity.
+
+
+---
+
 # 2.1 Practical Part I: Analysis of Online Shopping Example
 
 ## 2.1.1 System Overview
@@ -88,6 +128,21 @@ The structural domain model establishes core business entities, ownership rules,
 | **Payment** | `id: String`, `paid: Date`, `total: Decimal` | Financial settlement record associated with an `Account` (`1`) and optionally an `Order` (`0..1`) |
 
 Separating `LineItem` from `Product` prevents historical order totals from changing if catalog prices are updated later, while composition between `Account` and `ShoppingCart` guarantees that carts cannot exist without a parent account.
+
+
+---
+
+# 3. Target System Design: Library Management System
+
+## 3.1 Functional & Non-Functional Scope
+- **FR1–FR2 (Administration):** Librarian manages catalog records (`BOOK`) and registers borrowers (`MEMBER`).
+- **FR3–FR4 (Circulation):** Librarian and Member check real-time availability (`BOOK.is_available`) and process book loans and returns (`LOAN_TRANSACTION`).
+- **FR5 (Reporting):** System identifies unreturned copies past `due_date` via `V_OVERDUE_BOOKS`.
+- **NFR1–NFR5:** Enforced through RBAC permissions, B-Tree indexes, layered components, and 3NF relational keys.
+
+## 3.2 Structural, Behavioral & Data Models
+- **Class Diagram (`04-library-class.puml`):** Defines `Book`, `Member`, and `Transaction` with explicit visibility (`-`/`+`) and `1` to `0..*` multiplicities.
+- **Relational ERD (`05-library-erd.puml`):** Resolves object associations into `MEMBER`, `BOOK`, and `LOAN_TRANSACTION` normalized to Third Normal Form (3NF).
 
 
 ---
@@ -163,16 +218,15 @@ Foreign key constraints on `TRANSACTION` guarantee referential integrity so that
 
 ---
 
-# 4. Conclusion and References
+# Conclusion & References
 
-## 4.1 Conclusion
-Applying UML and relational modelling prior to implementation provides a consistent blueprint that aligns stakeholder expectations with database constraints. Analyzing the Online Shopping reference model demonstrated how behavioral Use Case diagrams separate user goals from external service dependencies, while structural Class diagrams capture domain ownership and multiplicity rules. Translating these principles into the Library Management System (Task 5) ensured full traceability across all five functional requirements and four non-functional constraints, preventing duplicate book identifiers and guaranteeing accurate circulation tracking.
+## Conclusion
+System modelling with UML 2.5 and Entity-Relationship Diagrams bridges business requirements and physical database implementation. Analyzing the Online Shopping domain established reusable patterns for actor boundaries, `<<include>>` / `<<extend>>` dependencies, and multiplicity constraints. Applying these principles to the Library Management System produced a cohesive blueprint spanning behavioral diagrams, structural class models, and a normalized 3NF SQL schema.
 
-## 4.2 References
-1. Object Management Group (OMG). *Unified Modeling Language (UML) Specification, Version 2.5.1*. Available at: https://www.omg.org/spec/UML/2.5.1/
-2. Fakhroutdinov, K. *UML Diagrams — Online Shopping UML Diagram Examples*. Available at: https://www.uml-diagrams.org/examples/online-shopping-example.html
-3. Fowler, M. *UML Distilled: A Brief Guide to the Standard Object Modeling Language* (3rd Edition). Addison-Wesley Professional.
-4. Visual Paradigm. *Online UML and ERD Modelling Tool Documentation*. Available at: https://www.visual-paradigm.com/
+## References
+1. Object Management Group (OMG), *OMG Unified Modeling Language (OMG UML), Version 2.5.1*, 2017.
+2. M. Fowler, *UML Distilled: A Brief Guide to the Standard Object Modeling Language*, 3rd ed. Addison-Wesley, 2004.
+3. A. Silberschatz, H. F. Korth, and S. Sudarshan, *Database System Concepts*, 7th ed. McGraw-Hill, 2019.
 
 
 ---

@@ -1,0 +1,28 @@
+@startuml
+actor Librarian
+participant "Library System" as Sys
+participant "Transaction" as Tx
+participant "Book" as Book
+
+Librarian -> Sys : returnBook(bookId)
+activate Sys
+Sys -> Tx : findActiveLoan(bookId)
+activate Tx
+Tx --> Sys : transactionId
+deactivate Tx
+
+alt Active loan found
+  Sys -> Tx : closeLoan(transactionId, CURRENT_DATE)
+  activate Tx
+  Tx --> Sys : status = RETURNED
+  deactivate Tx
+  Sys -> Book : setAvailable(true)
+  activate Book
+  Book --> Sys : updated
+  deactivate Book
+  Sys --> Librarian : confirmReturn(transactionId)
+else No active loan
+  Sys --> Librarian : rejectReturn("No open transaction for copy")
+end
+deactivate Sys
+@enduml

@@ -1,16 +1,14 @@
 # UML System Modelling: Library Management System
 
 ## Overview
-Coursework repository containing theoretical analysis, an Online Shopping reference case study, and full UML/ERD specifications for a Library Management System.
+Complete software engineering modelling repository covering UML 2.5 theory, an Online Shopping reference architecture, and full behavioral, structural, and relational specifications for a Library Management System.
 
-## Repository Structure
-- `report/` — Markdown sections and compiled report draft (8–10 pages target)
-- `diagrams/` — PlantUML source files and exported diagrams
-- `db/` — Normalized relational schema and SQLite validation scripts
-- `docs/` — Modelling guidelines and tool instructions
-- `scripts/` — Automation scripts for building the unified report
+## Repository Deliverables
+- `report/` — 5 modular chapters compiled into `report/FULL_REPORT_DRAFT.md` (8-10 pages target)
+- `diagrams/` — 15 PlantUML specifications (Use Case, Class, ERD, Sequence, Activity, State, Object, Component, Deployment)
+- `db/` — Normalized 3NF DDL (`schema.sql`), views, triggers, indexes, seed data, and analytical/validation queries
+- `docs/` — 13 engineering specifications covering requirements traceability, RBAC, API contracts, normalization, and QA test cases
+- `scripts/` & `Makefile` — Automated SQLite validation, PlantUML syntax checks, and report assembly
 
-## Core Deliverables
-1. Theoretical overview of software modelling and UML 2.5
-2. Online Shopping analysis (Use Case & Domain Class Diagrams)
-3. Library Management System design (Use Case, Class Diagram, ERD, and SQL DDL)
+## Quick Verification
+Run `make validate && make build && make stats` to verify database integrity, check diagram sources, and compile the report draft.

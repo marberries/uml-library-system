@@ -1,0 +1,19 @@
+@startuml
+node "Librarian Workstation" {
+  artifact "Library Client App"
+}
+
+node "Application Server" {
+  component "Library Backend API"
+  component "Authentication & RBAC Module"
+}
+
+node "Database Server" {
+  database "Library RDBMS" {
+    artifact "3NF Schema & Views"
+  }
+}
+
+"Librarian Workstation" -- "Application Server" : HTTPS / TLS
+"Application Server" -- "Database Server" : JDBC / TLS
+@enduml

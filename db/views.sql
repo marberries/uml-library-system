@@ -1,22 +1,20 @@
--- Database Views for Library Management System Reporting (FR4 & FR5)
+-- Reporting Views for Library Management System
 
-CREATE VIEW IF NOT EXISTS v_available_books AS
+CREATE VIEW IF NOT EXISTS V_AVAILABLE_CATALOG AS
 SELECT book_id, title, author, isbn
-FROM books
-WHERE is_available = 1;
+FROM BOOK
+WHERE is_available = TRUE;
 
-CREATE VIEW IF NOT EXISTS v_overdue_loans AS
-SELECT
-    t.transaction_id,
-    m.member_id,
-    m.full_name,
-    m.email,
-    b.book_id,
-    b.title,
-    t.issue_date,
-    t.due_date
-FROM transactions t
-JOIN members m ON m.member_id = t.member_id
-JOIN books b ON b.book_id = t.book_id
-WHERE t.return_date IS NULL
-  AND t.due_date < DATE('now');
+CREATE VIEW IF NOT EXISTS V_ACTIVE_LOANS AS
+SELECT t.transaction_id, m.full_name, m.email, b.title, t.issue_date, t.due_date, t.status
+FROM LOAN_TRANSACTION t
+JOIN MEMBER m ON t.member_id = m.member_id
+JOIN BOOK b ON t.book_id = b.book_id
+WHERE t.return_date IS NULL;
+
+CREATE VIEW IF NOT EXISTS V_OVERDUE_BOOKS AS
+SELECT t.transaction_id, m.full_name, m.email, b.title, t.due_date
+FROM LOAN_TRANSACTION t
+JOIN MEMBER m ON t.member_id = m.member_id
+JOIN BOOK b ON t.book_id = b.book_id
+WHERE t.return_date IS NULL AND t.due_date < CURRENT_DATE;

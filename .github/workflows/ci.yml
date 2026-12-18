@@ -31,4 +31,9 @@ jobs:
           test -f diagrams/03-library-usecase.puml
           test -f diagrams/04-library-class.puml
           test -f diagrams/05-library-erd.puml
+          test -f diagrams/images/01-online-shopping-usecase.png
+          test -f diagrams/images/02-online-shopping-class.png
+          test -f diagrams/images/03-library-usecase.png
+          test -f diagrams/images/04-library-class.png
+          test -f diagrams/images/05-library-erd.png
           bash scripts/check-puml.sh

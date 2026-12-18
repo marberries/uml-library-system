@@ -1,7 +1,7 @@
 # 2.1 Practical Part I: Analysis of Online Shopping Example
 
 ## 2.1.1 System Overview
-The **Online Shopping** case study from `uml-diagrams.org` models a standard web-based e-commerce platform supporting catalog browsing, user registration, shopping cart management, order checkout, and external payment settlement. Selecting one behavioral diagram (**Use Case Diagram**) and one structural diagram (**Domain Class Diagram**) mirrors the dual architectural perspective required for the target system in Part II.2[cite: 1].
+The **Online Shopping** case study from `uml-diagrams.org` models a standard web-based e-commerce platform supporting catalog browsing, user registration, shopping cart management, order checkout, and external payment settlement. Selecting one behavioral diagram (**Use Case Diagram**) and one structural diagram (**Domain Class Diagram**) mirrors the dual architectural perspective required for the target system in Part II.2.
 
 ## 2.1.2 Use Case Diagram Analysis
 The behavioral model captures interactions between external roles and core retail workflows across the web application boundary:

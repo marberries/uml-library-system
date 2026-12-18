@@ -13,11 +13,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate SQLite schema and sample queries
-        run: |
-          sqlite3 test.db < db/schema.sql
-          sqlite3 test.db < db/sample_queries.sql
-          rm -f test.db
+      - name: Ensure SQLite is installed
+        run: which sqlite3 || (sudo apt-get update && sudo apt-get install -y sqlite3)
+
+      - name: Validate SQLite schema, seed data, and queries
+        run: cat db/schema.sql db/seed.sql db/queries.sql db/sample_queries.sql | sqlite3 :memory:
 
       - name: Verify required report and diagram files
         run: |
@@ -26,8 +26,9 @@ jobs:
           test -f report/02-practical-part1-online-shopping.md
           test -f report/03-practical-part2-library-system.md
           test -f report/04-conclusion-and-references.md
-          test -f diagrams/online-shopping-usecase.puml
-          test -f diagrams/online-shopping-class.puml
-          test -f diagrams/lms-usecase.puml
-          test -f diagrams/lms-class-diagram.puml
-          test -f diagrams/lms-erd.puml
+          test -f diagrams/01-online-shopping-usecase.puml
+          test -f diagrams/02-online-shopping-class.puml
+          test -f diagrams/03-library-usecase.puml
+          test -f diagrams/04-library-class.puml
+          test -f diagrams/05-library-erd.puml
+          bash scripts/check-puml.sh

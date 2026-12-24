@@ -19,3 +19,4 @@
 - [19/27] db: add comment on OVERDUE status calculation
 - [20/27] db: refine V_OVERDUE_BOOKS view notes
 - [21/27] db: add edge-case seed note for overdue testing
+- [22/27] db: document index rationale for circulation queries

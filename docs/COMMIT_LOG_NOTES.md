@@ -18,3 +18,4 @@
 - [18/27] db: verify UNIQUE constraint on book and member identifiers
 - [19/27] db: add comment on OVERDUE status calculation
 - [20/27] db: refine V_OVERDUE_BOOKS view notes
+- [21/27] db: add edge-case seed note for overdue testing

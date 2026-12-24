@@ -4,3 +4,4 @@
 - [04/27] docs: clarify Online Shopping case study link to uml-diagrams.org
 - [05/27] docs: describe two reference diagrams for Online Shopping
 - [06/27] docs: align Library Management System actors with PDF spec
+- [07/27] docs: map functional requirements FR1-FR5 to use cases

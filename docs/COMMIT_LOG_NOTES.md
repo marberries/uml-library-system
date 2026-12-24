@@ -7,3 +7,4 @@
 - [07/27] docs: map functional requirements FR1-FR5 to use cases
 - [08/27] docs: add non-functional requirements verification notes
 - [09/27] docs: fix formatting and headings in FULL_REPORT_DRAFT.md
+- [10/27] docs: update submission checklist status

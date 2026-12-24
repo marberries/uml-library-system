@@ -5,3 +5,4 @@
 - [05/27] docs: describe two reference diagrams for Online Shopping
 - [06/27] docs: align Library Management System actors with PDF spec
 - [07/27] docs: map functional requirements FR1-FR5 to use cases
+- [08/27] docs: add non-functional requirements verification notes

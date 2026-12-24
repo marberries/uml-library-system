@@ -1,1 +1,2 @@
 - [01/27] docs: add title page and author metadata to report
+- [02/27] docs: expand UML 2.5 theory section in chapter 1

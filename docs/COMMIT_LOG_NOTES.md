@@ -24,3 +24,4 @@
 - [24/27] build: regenerate FULL_REPORT_DRAFT.md notes
 - [25/27] release: add PDF export notes for email submission
 - [26/27] chore: verify no temporary build artifacts remain
+- [27/27] chore: finalize repository for v1.0 submission

@@ -20,3 +20,4 @@
 - [20/27] db: refine V_OVERDUE_BOOKS view notes
 - [21/27] db: add edge-case seed note for overdue testing
 - [22/27] db: document index rationale for circulation queries
+- [23/27] scripts: note macOS grep usage in troubleshooting

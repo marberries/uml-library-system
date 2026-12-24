@@ -12,3 +12,4 @@
 - [12/27] diagrams: add placeholder note for class diagram PNG export
 - [13/27] diagrams: add placeholder note for ERD PNG export
 - [14/27] diagrams: add sequence diagram notes for book issuing
+- [15/27] diagrams: add sequence diagram notes for book return

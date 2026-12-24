@@ -9,3 +9,4 @@
 - [09/27] docs: fix formatting and headings in FULL_REPORT_DRAFT.md
 - [10/27] docs: update submission checklist status
 - [11/27] diagrams: add placeholder note for use case PNG export
+- [12/27] diagrams: add placeholder note for class diagram PNG export

@@ -2,3 +2,4 @@
 - [02/27] docs: expand UML 2.5 theory section in chapter 1
 - [03/27] docs: add comparison table between Class Diagram and ERD
 - [04/27] docs: clarify Online Shopping case study link to uml-diagrams.org
+- [05/27] docs: describe two reference diagrams for Online Shopping

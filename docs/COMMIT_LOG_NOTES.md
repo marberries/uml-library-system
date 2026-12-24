@@ -16,3 +16,4 @@
 - [16/27] diagrams: add state machine labels for book copy status
 - [17/27] diagrams: document image export settings in diagrams/README.md
 - [18/27] db: verify UNIQUE constraint on book and member identifiers
+- [19/27] db: add comment on OVERDUE status calculation

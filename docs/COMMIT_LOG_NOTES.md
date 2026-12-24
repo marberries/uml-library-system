@@ -22,3 +22,4 @@
 - [22/27] db: document index rationale for circulation queries
 - [23/27] scripts: note macOS grep usage in troubleshooting
 - [24/27] build: regenerate FULL_REPORT_DRAFT.md notes
+- [25/27] release: add PDF export notes for email submission

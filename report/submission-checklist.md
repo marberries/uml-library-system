@@ -1,16 +1,19 @@
-# Final Submission Checklist (8-10 Pages Target)
+# Report Submission Checklist
 
-## Repository & Text Deliverables (100% Complete)
-- [x] Executive abstract and scope boundaries (`report/00-abstract-and-scope.md`)
-- [x] Chapter 1: Modelling theory and UML 2.5 overview (`report/01-introduction-and-theory.md`)
-- [x] Chapter 2: Online Shopping analysis (`report/02-online-shopping-case-study.md`)
-- [x] Chapter 3: Library Management System design (`report/03-library-management-system.md`)
-- [x] Chapter 4: Conclusion and IEEE references (`report/04-conclusion-and-references.md`)
-- [x] Unified compiled report draft (`report/FULL_REPORT_DRAFT.md`)
-- [x] Normalized 3NF SQL schema, triggers, views, indexes, and validation suite (`db/`)
-- [x] 15 PlantUML source specifications (`diagrams/`)
+## Content
 
-## Manual Visual & Formatting Steps Before Submission
-- [ ] Export diagrams `01` through `05` in Visual Paradigm as PNG (200% scale, white background) into `diagrams/images/`
-- [ ] Insert the 5 PNG diagrams into the compiled document
-- [ ] Verify page count is strictly within 8-10 pages and export final PDF
+- [x] Abstract and report scope in `report/00-title-and-abstract.md`
+- [x] Descriptive part on modelling and UML in `report/01-descriptive-part.md`
+- [x] Online Shopping use case and class diagram analysis in `report/02-practical-part1-online-shopping.md`
+- [x] Library requirements, use case, class, ERD, and assumptions in `report/03-practical-part2-library-system.md`
+- [x] Conclusion and references in `report/04-conclusion-and-references.md`
+- [x] Combined Markdown draft generated as `report/FULL_REPORT_DRAFT.md`
+
+## Before submission
+
+- [ ] Check the final document against the assignment brief and resolve the noted modelling assumptions.
+- [ ] Insert the five report diagrams from `diagrams/images/` at a readable size.
+- [ ] Add any required in-text citations and confirm the reference details.
+- [ ] Check the exported document's page count against the required 8–10 pages.
+- [ ] Review page breaks, captions, and diagram readability in the exported PDF.
+- [ ] Replace the draft with the final PDF only after the content and layout review.

@@ -1,14 +1,14 @@
 # UML System Modelling: Online Shopping & Library Management System
 
 **Course:** Software Engineering  
-**Project Type:** Individual Coursework Report (8–10 Pages)  
+**Project Type:** Team Coursework Report (8–10 Pages)  
 **Selected Task:** Task 5 — Library Management System  
 **Reference Case Study:** Online Shopping (uml-diagrams.org)  
 
 ---
 
 ## Abstract
-This report examines the role of visual system modelling in modern software engineering using Unified Modeling Language (UML 2.5) and Entity-Relationship Diagrams (ERD). The first part outlines theoretical foundations of structural and behavioral modelling. The practical section presents a detailed reverse-engineering analysis of the Online Shopping domain model and establishes a complete UML and relational database specification for a Library Management System covering catalog management, borrower registration, circulation tracking, and overdue reporting.
+This report examines how software modelling connects requirements with system design. The descriptive part explains the purpose of modelling and introduces UML diagrams used to represent system behaviour and structure. The first practical part analyses an Online Shopping example through a use case diagram and a domain class diagram. The second practical part applies these modelling ideas to a hypothetical Library Management System. It identifies the system's stakeholders and requirements, then describes its use cases, domain classes, and stored data through a use case diagram, a class diagram, and an Entity-Relationship Diagram (ERD). The models provide a design description for review before implementation; they do not represent a completed application.
 
 ## Table of Contents
 1. Descriptive Part: Importance of Modelling and Role of UML
@@ -21,6 +21,7 @@ This report examines the role of visual system modelling in modern software engi
    - 3.2 Use Case Diagram
    - 3.3 Class Diagram
    - 3.4 Entity-Relationship Diagram (ERD)
+   - 3.5 Model Assumptions and Constraints
 4. Conclusion and References
 
 
@@ -63,15 +64,17 @@ Combining both diagrams ensures seamless traceability from object-oriented domai
 The **Online Shopping** case study from `uml-diagrams.org` models a standard web-based e-commerce platform supporting catalog browsing, user registration, shopping cart management, order checkout, and external payment settlement. Selecting one behavioral diagram (**Use Case Diagram**) and one structural diagram (**Domain Class Diagram**) mirrors the dual architectural perspective required for the target system in Part II.2.
 
 ## 2.1.2 Use Case Diagram Analysis
-The behavioral model captures interactions between external roles and core retail workflows across the web application boundary:
+The behavioural model captures interactions between external roles and core retail workflows across the web application boundary:
 
 - **Actors:**
   - `Web Customer` (Primary Actor): Initiates catalog exploration, account registration, and purchasing workflows.
   - `External Identity Provider` (Secondary System): Handles Single Sign-On (SSO) authentication.
   - `External Credit Payment Service` & `PayPal` (Secondary Systems): Authorize and process financial transactions.
 - **Top-Level Use Cases:** `View Items`, `Make Purchase`, and `Client Register` represent primary customer goals.
-- **Extension Relationships (`<<extend>>`):** `Search Items`, `Browse Catalog`, `View Recommended Items`, `Add to Shopping Cart`, and `Add to Wish List` extend `View Items` as optional customer actions. Notably, adding items to a cart can be performed anonymously, whereas viewing recommendations or saving a wish list triggers mandatory authentication.
+- **Extension Relationships (`<<extend>>`):** `Search Items`, `Browse Catalog`, `View Recommended Items`, `Add to Shopping Cart`, and `Add to Wish List` are modelled as optional behaviours related to `View Items`. Authentication is included by the recommendation and wish-list use cases. These links describe the assumptions in the reference diagram; each should be checked against the intended customer workflow because an `extend` relationship is conditional, not a general synonym for "happens after."
 - **Inclusion Relationships (`<<include>>`):** `Make Purchase` strictly includes `Checkout`, which in turn includes `Customer Authentication` (via login form, remember-me cookie, or external SSO) and `Payment`.
+
+The source diagram also draws an `<<extend>>` link from `View Items` to `Make Purchase`. Under UML notation, the arrow points from the extending use case to the use case being extended. As drawn, this says that viewing items conditionally extends making a purchase. The intended meaning is unclear, so the relationship should be removed or corrected before the diagram is treated as final. `View Items` and `Make Purchase` can also be presented as separate customer goals without a relationship between them.
 
 ## 2.1.3 Domain Class Diagram Analysis
 The structural domain model establishes core business entities, ownership rules, and association multiplicities:
@@ -87,7 +90,7 @@ The structural domain model establishes core business entities, ownership rules,
 | **Product** | `id: String`, `name: String`, `supplier: String` | Catalog item referenced by zero or more `LineItem` records (`0..*`) |
 | **Payment** | `id: String`, `paid: Date`, `total: Decimal` | Financial settlement record associated with an `Account` (`1`) and optionally an `Order` (`0..1`) |
 
-Separating `LineItem` from `Product` prevents historical order totals from changing if catalog prices are updated later, while composition between `Account` and `ShoppingCart` guarantees that carts cannot exist without a parent account.
+Separating `LineItem` from `Product` allows each cart or order entry to keep its own quantity and price. The price can serve as the recorded unit price for an order even if the catalogue price later changes. The model also uses composition between `Account` and `ShoppingCart`, `Account` and `Order`, and `Order` and `LineItem`; `ShoppingCart` and `LineItem` use shared aggregation. One detail remains unspecified: the diagram does not show whether a cart line item is transferred into an order at checkout or whether checkout creates a separate order line item.
 
 
 ---
@@ -108,7 +111,7 @@ The **Library Management System** automates book inventory tracking, borrower re
 - **FR5 (Overdue Reporting):** Generate reports listing unreturned books whose due date has passed.
 
 ### Non-Functional Requirements Coverage
-- **Security:** Administrative catalog and circulation functions are restricted exclusively to authenticated `Librarian` roles.
+- **Security:** Book and member administration is restricted to authorized librarians. Members may participate in circulation workflows, while the system must define whether they can enter issue or return information directly or whether a librarian records those actions.
 - **Reliability:** Atomic updates to transaction records and book availability flags prevent inventory discrepancies.
 - **Usability:** Streamlined search and single-step checkout minimize clicks during front-desk operations.
 - **Data Integrity:** Enforcing unique primary keys (`bookId`) prevents duplicate book identifiers across the database.
@@ -121,6 +124,8 @@ The behavioral model encloses seven core use cases within the **Library Manageme
 - **Member Associations:** Connected to `Display Book Availability`, `Issue Book`, and `Return Book`.
 - **System Admin Associations:** Connected to `Maintain Users & Backups`.
 - **Include Dependency (`<<include>>`):** `Issue Book` strictly includes `Display Book Availability`. Before any loan transaction is committed, the system automatically verifies that the requested book copy is currently available.
+
+The association lines connect both `Member` and `Librarian` to `Issue Book` and `Return Book`. This models both roles as participants in circulation, but it does not specify who operates the software during each action. A typical interpretation is that the member requests or returns a book and the librarian records the transaction. If the intended system allows members to complete these actions directly, that workflow should be stated explicitly. The include relationship requires an availability check; the rule that an unavailable item must not be issued is a business constraint that should be documented with the use case.
 
 ---
 
@@ -160,18 +165,31 @@ To ensure persistent storage, the domain classes map directly into three normali
 
 Foreign key constraints on `TRANSACTION` guarantee referential integrity so that loans cannot be recorded for non-existent members or unregistered books.
 
+## 2.2.5 Model Assumptions and Constraints
+
+The model treats each `BOOK` record as one individually lendable item. If several copies of the same title must be managed separately, the design should distinguish bibliographic information from physical copies, for example with `BOOK` and `BOOK_COPY` entities, and each loan should reference one copy.
+
+Each loan references exactly one member and one book item. An active loan has no return date; a returned loan has a return date. The due date is used to identify overdue loans. The system should keep `is_available` consistent with active loan records and should prevent the same physical copy from having more than one active loan at a time.
+
+The `status` field should use a defined set of values and remain consistent with the dates. Issue dates must not be later than due dates, and return dates must not precede issue dates. Since past transactions refer to books and members, removing a record should preserve the borrowing history; marking it inactive is safer than deleting it permanently. Authentication details, interface design, notifications, reservations, fines, and deployment are outside the current model.
+
 
 ---
 
 # Conclusion & References
 
 ## Conclusion
-System modelling with UML 2.5 and Entity-Relationship Diagrams bridges business requirements and physical database implementation. Analyzing the Online Shopping domain established reusable patterns for actor boundaries, `<<include>>` / `<<extend>>` dependencies, and multiplicity constraints. Applying these principles to the Library Management System produced a cohesive blueprint spanning behavioral diagrams, structural class models, and a normalized 3NF SQL schema.
+This report used system modelling to connect requirements with a reviewable design. The Online Shopping example showed how a use case diagram describes customer goals and external services, while a class diagram describes the concepts and relationships that support those goals. It also demonstrated that UML relationship direction matters: `<<include>>` and `<<extend>>` express different dependencies and should match the intended workflow.
+
+The Library Management System applies the same distinction to book circulation. Its use case model identifies the Member, Librarian, and System Admin and the functions associated with them. Its class model represents `Book`, `Member`, and `Transaction`; the ERD maps those concepts to `BOOK`, `MEMBER`, and `LOAN_TRANSACTION`, connected through primary and foreign keys. The issue, due, and return dates support circulation tracking, while the availability attribute represents the current state of a book item.
+
+The model also records assumptions that should be resolved before implementation. Each book record currently represents one lendable copy; availability must agree with active loans; status values and date rules need to be enforced; and removed books must not erase the history of previous loans. The diagrams do not specify a user interface, deployment, notifications, reservations, or fines. The result is therefore a design specification for a hypothetical system, not a completed application. It gives a basis for discussion and future implementation while showing where the design needs further detail.
 
 ## References
 1. Object Management Group (OMG), *OMG Unified Modeling Language (OMG UML), Version 2.5.1*, 2017.
 2. M. Fowler, *UML Distilled: A Brief Guide to the Standard Object Modeling Language*, 3rd ed. Addison-Wesley, 2004.
 3. A. Silberschatz, H. F. Korth, and S. Sudarshan, *Database System Concepts*, 7th ed. McGraw-Hill, 2019.
+4. UML Diagrams, *UML Examples*, https://www.uml-diagrams.org/index-examples.html.
 
 
 ---

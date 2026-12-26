@@ -1,11 +1,18 @@
 # Report Structure (8-10 Pages)
 
-1. **Descriptive Part (~2 pages)**
-   - Importance of modelling in software engineering
-   - Role of UML 2.5 and overview of Use Case, Class Diagram, and ERD
-2. **Practical Part I: Online Shopping Example (~2.5 pages)**
-   - System overview from uml-diagrams.org
-   - Use Case Diagram & Class Diagram descriptions
-3. **Practical Part II: Library Management System (~3.5 pages)**
-   - Stakeholders, Functional (FR1-FR5) & Non-Functional Requirements
-   - Use Case Diagram, Class Diagram, and ERD with descriptions
+1. **Descriptive Part**
+   - Why modelling is useful in software engineering
+   - How UML diagrams represent behaviour and structure
+   - How class diagrams differ from ER diagrams
+2. **Practical Part I: Online Shopping Example**
+   - Overview of the selected reference system
+   - Analysis of its use case and domain class diagrams
+   - Review of relationship direction and class multiplicities
+3. **Practical Part II: Library Management System**
+   - Scope, stakeholders, and functional and quality requirements
+   - Use case analysis and circulation workflow
+   - Class model and ER model, including their relationship
+   - Assumptions about physical book items, loan status, and data integrity
+4. **Conclusion and references**
+
+The final report must remain within the instructor's 8–10 page limit. Page estimates are provisional until the diagrams are placed and the document is exported.

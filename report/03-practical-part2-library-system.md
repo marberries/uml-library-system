@@ -14,7 +14,7 @@ The **Library Management System** automates book inventory tracking, borrower re
 - **FR5 (Overdue Reporting):** Generate reports listing unreturned books whose due date has passed.
 
 ### Non-Functional Requirements Coverage
-- **Security:** Administrative catalog and circulation functions are restricted exclusively to authenticated `Librarian` roles.
+- **Security:** Book and member administration is restricted to authorized librarians. Members may participate in circulation workflows, while the system must define whether they can enter issue or return information directly or whether a librarian records those actions.
 - **Reliability:** Atomic updates to transaction records and book availability flags prevent inventory discrepancies.
 - **Usability:** Streamlined search and single-step checkout minimize clicks during front-desk operations.
 - **Data Integrity:** Enforcing unique primary keys (`bookId`) prevents duplicate book identifiers across the database.
@@ -27,6 +27,8 @@ The behavioral model encloses seven core use cases within the **Library Manageme
 - **Member Associations:** Connected to `Display Book Availability`, `Issue Book`, and `Return Book`.
 - **System Admin Associations:** Connected to `Maintain Users & Backups`.
 - **Include Dependency (`<<include>>`):** `Issue Book` strictly includes `Display Book Availability`. Before any loan transaction is committed, the system automatically verifies that the requested book copy is currently available.
+
+The association lines connect both `Member` and `Librarian` to `Issue Book` and `Return Book`. This models both roles as participants in circulation, but it does not specify who operates the software during each action. A typical interpretation is that the member requests or returns a book and the librarian records the transaction. If the intended system allows members to complete these actions directly, that workflow should be stated explicitly. The include relationship requires an availability check; the rule that an unavailable item must not be issued is a business constraint that should be documented with the use case.
 
 ---
 
@@ -65,3 +67,11 @@ To ensure persistent storage, the domain classes map directly into three normali
 | | `status` | `VARCHAR(20)` | `NOT NULL` | Loan state (`ISSUED`, `RETURNED`, `OVERDUE`) |
 
 Foreign key constraints on `TRANSACTION` guarantee referential integrity so that loans cannot be recorded for non-existent members or unregistered books.
+
+## 2.2.5 Model Assumptions and Constraints
+
+The model treats each `BOOK` record as one individually lendable item. If several copies of the same title must be managed separately, the design should distinguish bibliographic information from physical copies, for example with `BOOK` and `BOOK_COPY` entities, and each loan should reference one copy.
+
+Each loan references exactly one member and one book item. An active loan has no return date; a returned loan has a return date. The due date is used to identify overdue loans. The system should keep `is_available` consistent with active loan records and should prevent the same physical copy from having more than one active loan at a time.
+
+The `status` field should use a defined set of values and remain consistent with the dates. Issue dates must not be later than due dates, and return dates must not precede issue dates. Since past transactions refer to books and members, removing a record should preserve the borrowing history; marking it inactive is safer than deleting it permanently. Authentication details, interface design, notifications, reservations, fines, and deployment are outside the current model.
